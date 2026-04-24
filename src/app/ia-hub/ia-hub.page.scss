@@ -1,0 +1,510 @@
+:host {
+  --bg-1: #0b0d13;
+  --bg-2: #1a1130;
+  --panel: rgba(17, 18, 28, 0.84);
+  --stroke: rgba(65, 170, 255, 0.18);
+  --text: #f3f5ff;
+  --muted: #bec5e2;
+  --accent: #33c8ff;
+  --accent-2: #d935b0;
+}
+
+ion-content {
+  --background:
+    radial-gradient(circle at 10% 10%, rgba(51, 200, 255, 0.2), transparent 24%),
+    radial-gradient(circle at 90% 30%, rgba(217, 53, 176, 0.24), transparent 26%),
+    linear-gradient(140deg, var(--bg-1), var(--bg-2));
+  color: var(--text);
+}
+
+ion-toolbar {
+  --background: rgba(11, 13, 20, 0.92);
+  --color: var(--text);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+ion-title {
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+ion-item {
+  --background: var(--panel);
+  --color: var(--text);
+  --border-color: rgba(51, 200, 255, 0.18);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  margin-bottom: 12px;
+  backdrop-filter: blur(12px);
+}
+
+ion-label {
+  color: var(--text) !important;
+  font-weight: 600;
+}
+
+ion-input,
+ion-textarea {
+  color: var(--text) !important;
+}
+
+.hub-shell,
+.mode-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.hero-panel,
+.hub-tabs,
+ion-card {
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+}
+
+.hero-panel {
+  padding: 18px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.hero-panel h1 {
+  margin: 8px 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.hero-copy,
+.sectionLead,
+.faq-answer,
+.product-info p,
+.faq-product-content p,
+.chatBubble p,
+.carouselBody,
+.emptyResult p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.hub-tabs {
+  padding: 8px;
+  border-radius: 18px;
+}
+
+ion-segment-button {
+  --color: var(--muted);
+  --color-checked: #ffffff;
+  --indicator-color: transparent;
+  min-height: 48px;
+  border-radius: 14px;
+}
+
+ion-segment-button::part(native) {
+  border-radius: 14px;
+}
+
+ion-segment-button.segment-button-checked {
+  background: linear-gradient(135deg, #2a93bf 0%, #d935b0 100%);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.action-row {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.action-row-single {
+  grid-template-columns: 1fr;
+}
+
+.gm-submit-btn {
+  --background: linear-gradient(135deg, #2a93bf 0%, #d935b0 100%);
+  --color: #f3f5ff;
+  --border-radius: 14px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+ion-card {
+  margin: 0;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+ion-card-title,
+.carouselHeadline,
+.product-info strong,
+.faq-product-content strong {
+  color: var(--text) !important;
+}
+
+ion-card-content,
+ion-card-content h3,
+ion-card-content li {
+  color: var(--text) !important;
+}
+
+.cardHeaderRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.result-block {
+  margin-top: 18px;
+}
+
+.result-block h3 {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.result-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.result-list li {
+  margin-bottom: 8px;
+  color: var(--muted) !important;
+}
+
+.product-card,
+.faq-product-card {
+  background: rgba(10, 18, 36, 0.72);
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.product-image,
+.faq-product-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.product-info,
+.faq-product-content {
+  padding: 14px;
+}
+
+.product-info p,
+.faq-product-content p {
+  margin: 0 0 8px;
+}
+
+.faq-carousel {
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.faq-carousel-track {
+  display: flex;
+  gap: 14px;
+}
+
+.faq-product-card {
+  min-width: 255px;
+  max-width: 255px;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.faq-stock {
+  color: #8ff7b5 !important;
+  font-weight: 700;
+}
+
+.summaryStrip {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.summaryChip {
+  border-radius: 999px;
+  padding: 10px 14px;
+  color: #dff7ff;
+  font-size: 0.88rem;
+  background: linear-gradient(120deg, rgba(51, 200, 255, 0.18), rgba(217, 53, 176, 0.18));
+  border: 1px solid rgba(51, 200, 255, 0.18);
+}
+
+.chatLog {
+  display: grid;
+  gap: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.chatBubble {
+  border-radius: 18px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.assistantBubble {
+  background: linear-gradient(145deg, rgba(18, 34, 58, 0.9), rgba(27, 19, 48, 0.9));
+}
+
+.userBubble {
+  background: linear-gradient(145deg, rgba(44, 19, 54, 0.85), rgba(21, 20, 44, 0.92));
+}
+
+.bubbleRole {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chatBubble p {
+  margin: 0;
+  color: #eef2ff;
+}
+
+.quickOptionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.quickOption,
+.carouselNavButton,
+.thumbButton {
+  appearance: none;
+  border: 0;
+  font: inherit;
+}
+
+.quickOption {
+  border: 1px solid rgba(51, 200, 255, 0.2);
+  border-radius: 999px;
+  padding: 10px 14px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.recommendationForm {
+  display: grid;
+  gap: 2px;
+}
+
+.lockedBudget {
+  margin-top: 2px;
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: #dff7ff;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(51, 200, 255, 0.18);
+}
+
+.formError {
+  margin: 2px 0 0;
+  color: #ff9cd2;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.carouselShowcase {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 24px;
+  border: 1px solid rgba(51, 200, 255, 0.16);
+  background:
+    radial-gradient(circle at top left, rgba(45, 190, 255, 0.16), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(255, 67, 199, 0.18), transparent 28%),
+    linear-gradient(150deg, rgba(12, 17, 34, 0.96), rgba(31, 12, 39, 0.92));
+}
+
+.carouselHero {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1.4fr 0.8fr;
+  align-items: end;
+}
+
+.carouselEyebrow {
+  margin: 0 0 8px;
+  color: #7cf6ff;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+}
+
+.carouselHeadline {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  line-height: 1.15;
+}
+
+.carouselSubtitle {
+  margin: 10px 0 0;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.carouselBody {
+  margin: 8px 0 0;
+}
+
+.carouselHeroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.heroMetaChip {
+  border-radius: 999px;
+  padding: 10px 12px;
+  color: #f6fbff;
+  font-size: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mainResultCard {
+  display: grid;
+}
+
+.carouselStage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.carouselNavButton {
+  border-radius: 16px;
+  color: #f3f5ff;
+  font-weight: 700;
+  padding: 14px 12px;
+  cursor: pointer;
+  background: linear-gradient(135deg, rgba(42, 147, 191, 0.95) 0%, rgba(217, 53, 176, 0.95) 100%);
+}
+
+.carouselNavButton:disabled,
+.quickOption:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.carouselProgressTrack {
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.carouselProgressBar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #33c8ff 0%, #ff55c7 100%);
+}
+
+.carouselThumbRail {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.thumbButton {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.thumbButton.active {
+  border-color: rgba(51, 200, 255, 0.4);
+  background: rgba(51, 200, 255, 0.08);
+}
+
+.thumbRank {
+  color: #7cf6ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.thumbImage {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.thumbLabel {
+  color: #eef3ff;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.emptyResult {
+  border-radius: 16px;
+  padding: 18px;
+  border: 1px dashed rgba(51, 200, 255, 0.2);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.emptyResult p {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .hero-panel h1 {
+    font-size: 1.35rem;
+  }
+
+  .action-row,
+  .carouselHero,
+  .carouselStage,
+  .cardHeaderRow {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  ion-card {
+    border-radius: 16px;
+  }
+
+  .faq-product-card {
+    min-width: 220px;
+    max-width: 220px;
+  }
+
+  .product-image,
+  .faq-product-image {
+    height: 160px;
+  }
+}

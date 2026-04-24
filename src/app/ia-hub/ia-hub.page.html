@@ -1,0 +1,262 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>GM AI Assistant</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="hub-shell">
+    <div class="hero-panel">
+      <p class="eyebrow">GM-COMPONENTS</p>
+      <h1>FAQ IA + Recomendaciones</h1>
+      <p class="hero-copy">
+        El modo FAQ usa la IA de atencion y catalogo. El modo Recomendaciones usa tu motor principal de
+        gm-ai-assistant, conectado a traves del backend CommonJS.
+      </p>
+    </div>
+
+    <ion-segment class="hub-tabs" [value]="activeTab" (ionChange)="changeTab($any($event.detail.value) || 'faq')">
+      <ion-segment-button value="faq">
+        <ion-label>FAQ IA</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="recommendation">
+        <ion-label>Recomendaciones</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <div *ngIf="activeTab === 'faq'" class="mode-panel">
+      <form [formGroup]="faqForm" (ngSubmit)="submitFaq()">
+        <ion-item>
+          <ion-label position="stacked">Pregunta</ion-label>
+          <ion-textarea
+            formControlName="pregunta"
+            autoGrow="true"
+            placeholder="Ejemplo: Que vende GM-COMPONENTS? Tienen procesadores AMD? Que graficas hay disponibles?"
+          ></ion-textarea>
+        </ion-item>
+
+        <div class="action-row">
+          <ion-button expand="block" type="submit" class="gm-submit-btn" [disabled]="loadingFaq">
+            {{ loadingFaq ? 'Consultando...' : 'Consultar FAQ' }}
+          </ion-button>
+          <ion-button expand="block" fill="outline" color="light" type="button" (click)="resetFaq()">
+            Limpiar
+          </ion-button>
+        </div>
+      </form>
+
+      <ion-card *ngIf="faqResult">
+        <ion-card-header>
+          <ion-card-title>Respuesta</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <p class="faq-answer">{{ faqResult.respuesta }}</p>
+
+          <div class="result-block" *ngIf="faqResult.sugerencias?.length">
+            <h3>Sugerencias</h3>
+            <ul class="result-list">
+              <li *ngFor="let item of faqResult.sugerencias">{{ item }}</li>
+            </ul>
+          </div>
+
+          <div class="result-block" *ngIf="faqResult.productoDestacado">
+            <h3>Producto encontrado</h3>
+
+            <div class="product-card">
+              <img
+                *ngIf="faqResult.productoDestacado.image"
+                [src]="faqResult.productoDestacado.image"
+                [alt]="faqResult.productoDestacado.nombre"
+                class="product-image"
+              />
+
+              <div class="product-info">
+                <p><strong>{{ faqResult.productoDestacado.nombre }}</strong></p>
+                <p>{{ faqResult.productoDestacado.descripcion }}</p>
+                <p>Precio: {{ faqResult.productoDestacado.precio | currency:'CLP':'symbol':'1.0-0' }}</p>
+                <p>Stock: <strong>{{ faqResult.productoDestacado.stock }}</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-block" *ngIf="faqResult.productosRelacionados?.length">
+            <h3>Productos relacionados</h3>
+
+            <div class="faq-carousel">
+              <div class="faq-carousel-track">
+                <div class="faq-product-card" *ngFor="let item of faqResult.productosRelacionados">
+                  <img *ngIf="item.image" [src]="item.image" [alt]="item.nombre" class="faq-product-image" />
+                  <div class="faq-product-content">
+                    <p><strong>{{ item.nombre }}</strong></p>
+                    <p>{{ item.descripcion }}</p>
+                    <p>{{ item.precio | currency:'CLP':'symbol':'1.0-0' }}</p>
+                    <p class="faq-stock">Stock: <strong>{{ item.stock }}</strong></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <div *ngIf="activeTab === 'recommendation'" class="mode-panel">
+      <div class="summaryStrip">
+        <div class="summaryChip" *ngFor="let chip of recommendationSummaryChips">{{ chip }}</div>
+      </div>
+
+      <ion-card>
+        <ion-card-header class="cardHeaderRow">
+          <div>
+            <ion-card-title>Recomendaciones</ion-card-title>
+            <p class="sectionLead">La IA te hace preguntas antes de recomendar para ser mas precisa.</p>
+          </div>
+          <ion-button fill="outline" color="light" size="small" (click)="resetRecommendationConversation()">
+            Reiniciar
+          </ion-button>
+        </ion-card-header>
+
+        <ion-card-content>
+          <div class="chatLog">
+            <article
+              *ngFor="let entry of recommendationMessages"
+              [ngClass]="entry.role === 'assistant' ? 'chatBubble assistantBubble' : 'chatBubble userBubble'"
+            >
+              <span class="bubbleRole">{{ entry.role === 'assistant' ? 'IA' : 'Tu' }}</span>
+              <p>{{ entry.text }}</p>
+            </article>
+          </div>
+
+          <div class="quickOptionRow" *ngIf="quickOptions.length">
+            <button
+              type="button"
+              class="quickOption"
+              *ngFor="let option of quickOptions"
+              [disabled]="loadingRecommendation"
+              (click)="submitRecommendationQuickOption(option)"
+            >
+              {{ option }}
+            </button>
+          </div>
+
+          <form class="recommendationForm" (ngSubmit)="submitRecommendationForm()">
+            <ion-item>
+              <ion-label position="stacked">Mensaje</ion-label>
+              <ion-textarea
+                name="recommendationDraft"
+                autoGrow="true"
+                [(ngModel)]="recommendationDraft"
+                [placeholder]="recommendationPlaceholder"
+              ></ion-textarea>
+            </ion-item>
+
+            <ion-item *ngIf="currentStep === 'initial'">
+              <ion-label position="stacked">Presupuesto CLP (obligatorio)</ion-label>
+              <ion-input
+                type="text"
+                inputmode="numeric"
+                [value]="recommendationBudget"
+                placeholder="Ejemplo: $600.000"
+                (ionInput)="onBudgetInput($event)"
+              ></ion-input>
+            </ion-item>
+
+            <div class="lockedBudget" *ngIf="currentStep !== 'initial'">
+              Presupuesto actual: {{ recommendationBudgetDisplay }}
+            </div>
+
+            <p class="formError" *ngIf="budgetError">{{ budgetError }}</p>
+
+            <div class="action-row action-row-single">
+              <ion-button expand="block" type="submit" class="gm-submit-btn" [disabled]="loadingRecommendation">
+                {{ loadingRecommendation ? 'Pensando...' : recommendationButtonLabel }}
+              </ion-button>
+            </div>
+          </form>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card *ngIf="activeProduct && activeSlide; else emptyRecommendationState">
+        <ion-card-header>
+          <ion-card-title>Resultado</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <div class="carouselShowcase">
+            <div class="carouselHero">
+              <div>
+                <p class="carouselEyebrow">{{ activeSlide.title }}</p>
+                <h3 class="carouselHeadline">{{ activeProduct.nombre }}</h3>
+                <p class="carouselSubtitle">{{ activeSlide.subtitle }}</p>
+                <p class="carouselBody">{{ activeSlide.body }}</p>
+              </div>
+
+              <div class="carouselHeroMeta">
+                <span class="heroMetaChip">{{ activeProduct.marca || 'Marca general' }}</span>
+                <span class="heroMetaChip">{{ activeProduct.categoria }}</span>
+                <span class="heroMetaChip">${{ activeProduct.precio | number:'1.0-0' }}</span>
+              </div>
+            </div>
+
+            <div class="product-card mainResultCard">
+              <img *ngIf="activeProduct.image" [src]="activeProduct.image" [alt]="activeProduct.nombre" class="product-image" />
+
+              <div class="product-info">
+                <p><strong>{{ activeProduct.nombre }}</strong></p>
+                <p>{{ activeProduct.descripcion }}</p>
+                <p><strong>Stock:</strong> {{ activeProduct.stock }}</p>
+
+                <div class="result-block" *ngIf="activeProduct.specs?.length">
+                  <h3>Caracteristicas tecnicas</h3>
+                  <ul class="result-list">
+                    <li *ngFor="let item of activeProduct.specs">{{ item }}</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="carouselStage">
+              <button type="button" class="carouselNavButton" (click)="previousSuggestion()" [disabled]="suggestions.length <= 1">
+                Anterior
+              </button>
+              <button type="button" class="carouselNavButton" (click)="nextSuggestion()" [disabled]="suggestions.length <= 1">
+                Siguiente
+              </button>
+            </div>
+
+            <div class="carouselProgressTrack" *ngIf="suggestions.length">
+              <span
+                class="carouselProgressBar"
+                [style.width.%]="((activeSuggestionIndex + 1) / suggestions.length) * 100"
+              ></span>
+            </div>
+
+            <div class="carouselThumbRail" *ngIf="suggestions.length > 1">
+              <button
+                type="button"
+                *ngFor="let product of suggestions; let i = index"
+                [ngClass]="i === activeSuggestionIndex ? 'thumbButton active' : 'thumbButton'"
+                (click)="selectSuggestion(i)"
+              >
+                <span class="thumbRank">{{ i + 1 }}</span>
+                <img *ngIf="product.image" class="thumbImage" [src]="product.image" [alt]="product.nombre" />
+                <span class="thumbLabel">{{ product.nombre }}</span>
+              </button>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ng-template #emptyRecommendationState>
+        <ion-card>
+          <ion-card-content>
+            <div class="emptyResult">
+              <p>Cuando terminemos las preguntas de marca, uso y prioridad, aqui apareceran las mejores recomendaciones.</p>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ng-template>
+    </div>
+  </div>
+</ion-content>
