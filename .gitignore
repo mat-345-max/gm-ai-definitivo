@@ -1,11 +1,13 @@
 # Dependencies
 node_modules/
+backend/node_modules/
 groq-proxy/node_modules/
 
 # Angular / Ionic build artifacts
 .angular/
 www/
 dist/
+backend/dist/
 build-temp/
 coverage/
 
@@ -13,6 +15,9 @@ coverage/
 .env
 .env.*
 !.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
 groq-proxy/.env
 groq-proxy/.env.*
 !groq-proxy/.env.example

@@ -8,7 +8,7 @@
     "start": "concurrently \"npm run start:recommendation-backend\" \"npm run start:proxy\" \"npm run start:web\"",
     "start:web": "ng serve --open",
     "start:proxy": "npm --prefix groq-proxy start",
-    "start:recommendation-backend": "npm --prefix ../backend start",
+    "start:recommendation-backend": "npm --prefix backend start",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
